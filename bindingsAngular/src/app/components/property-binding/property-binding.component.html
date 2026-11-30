@@ -1,0 +1,14 @@
+<div class="card">
+  <h3>COMPONENTE DE PROPERTYS</h3>
+  <button (click)="disableInput()">{{buttonTitle}}</button>
+
+  @if(isDisable){
+    <button (click)="enableInput()">REATIVAR INPUT</button>
+  }
+
+  <input [type]="typeInput" [placeholder]="placeholderInput" [disabled]="isDisable">
+
+  <img [src]="linkImg" alt="imgCar">
+
+  <p>Clique para acessar o site da Mercedez</p><a [href]="">Site da Mercedez</a>
+</div>
