@@ -1,0 +1,15 @@
+<div>
+  <h3>Two-Way Data Binding</h3>
+
+  <p>NOME:</p>
+  <input type="text" [(ngModel)]="name">
+  <button (click)="teste()">SALVAR</button>
+  <button (click)="limpar()">LIMPAR</button>
+  <p>Nome Digitado: {{name}}</p>
+  @if (!name){
+    <p>Digite seu nome</p>
+  }
+  @if(nomeSalvo.length > 0){
+    <p>Seu nome foi salvo com sucesso, {{nomeSalvo}}!</p>
+  }
+</div>

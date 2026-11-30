@@ -1,0 +1,16 @@
+<div class="card">
+  <h3 class="card-title">COMPONENTE DE EVENT</h3>
+  <p class="card-description">
+    Clique no botão preto para incrementar mais um e no azul para decrementar mais um
+  </p>
+
+  <div class="contador-box">
+    <span class="contador-label">Contador</span>
+    <span class="contador-valor">{{ contador }}</span>
+  </div>
+
+  <div class="button-group">
+    <button class="btn btn-preto" (click)="adicionarUm()">+ Adicionar</button>
+    <button class="btn btn-azul" (click)="SubtraiUm()">- Subtrair</button>
+  </div>
+</div>
