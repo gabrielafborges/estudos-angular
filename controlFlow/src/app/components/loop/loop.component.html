@@ -1,0 +1,13 @@
+<h1>FILMES - COMPONENTE LOOP</h1>
+
+@if (filmes.length > 0) {
+  <section class="lista">
+    @for (filmeAtual of filmes; track filmeAtual.id) {
+      <article class="card">
+        <h3>{{ filmeAtual.title }}</h3>
+        <img [src]="filmeAtual.posterPath" [alt]="filmeAtual.title" />
+        <p>Gênero: {{ filmeAtual.genres.join(', ') }}</p>
+      </article>
+    }
+  </section>
+}
