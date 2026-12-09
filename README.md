@@ -2,3 +2,4 @@ Aqui eu centralizo todos os exercícios práticos e desafios que desenvolvo para
 
 A ideia é manter um histórico da minha evolução técnica!
 
+
