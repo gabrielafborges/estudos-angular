@@ -2,12 +2,26 @@
 
 @if (filmes.length > 0) {
   <section class="lista">
-    @for (filmeAtual of filmes; track filmeAtual.id) {
+    @for (filmeAtual of filmes; track filmeAtual.id; let index = $index) {
       <article class="card">
         <h3>{{ filmeAtual.title }}</h3>
         <img [src]="filmeAtual.posterPath" [alt]="filmeAtual.title" />
         <p>Gênero: {{ filmeAtual.genres.join(', ') }}</p>
+        <p>Indice: {{index+1}}</p>
       </article>
     }
   </section>
 }
+
+
+
+<div>
+  @if(filmes2.length > 0){
+    @for(filmeAtual of filmes2; track filmeAtual.id){
+      <p>nome: {{filmeAtual.nome}}</p>
+      <p>id: {{filmeAtual.id}}</p>
+      <img [src]="filmeAtual.img" alt="">
+      <button (click)="funcao()">CLIQUE</button>
+    }
+  }
+</div>
