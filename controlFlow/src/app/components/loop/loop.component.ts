@@ -53,16 +53,22 @@ export class LoopComponent {
     genres: ['Crime', 'Drama'],
     duration: 175,
   },
-  {
-    id: 5,
-    title: 'Parasita',
-    originalTitle: 'Gisaengchung',
-    overview: 'Uma família pobre se infiltra aos poucos na vida de uma família rica.',
-    posterPath: 'https://picsum.photos/300/450?random=5',
-    releaseDate: '2019-05-30',
-    rating: 8.5,
-    genres: ['Suspense', 'Drama'],
-    duration: 132,
-  },
 ];
+
+
+filmes2 = [
+  {
+    id: 1,
+    nome: "Joao",
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-mhrxkCSD_4L8nasZmbUUO5UGvGXn7xLE1VqUon7g7MU3gmtu0QftNJs&s=10"
+  },
+  {
+    id: 2,
+    nome: "Maria"
+  }
+]
+  nomeAlterado = "Jason e Lucia"
+funcao(){
+  this.filmes2[0].nome = this.nomeAlterado;
+}
 }
