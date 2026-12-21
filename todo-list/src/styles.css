@@ -1,1 +1,21 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --azul: #2237d6;
+  --coral: #ff7a59;
+  --tinta: #10163a;
+  --suave: #5a618a;
+  --linha: #cfd5f0;
+  --realce: #eaedff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #fff;
+  color: var(--tinta);
+  font-family: 'Figtree', 'Segoe UI', sans-serif;
+}
