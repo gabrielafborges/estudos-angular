@@ -1,0 +1,90 @@
+<main class="pagina">
+  <div class="nova-tarefa">
+    <input
+      type="text"
+      placeholder="Digite alguma tarefa..."
+      [(ngModel)]="nomeDaTarefa"
+      >
+
+    <button class="adicionar" (click)="adicionar()">
+      <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+      Adicionar
+    </button>
+  </div>
+
+  <ul class="lista">
+    @for(task of tasksList; track $index){
+      <li class="tarefa">
+        <button
+        (click)="marcarComoConcluida(task)"
+         class="check-in"
+         [ngStyle]="{
+          'background-color' : tarefaConcluida ? 'blue' : 'white'
+         }"
+          >
+          <svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" /></svg>
+        </button>
+
+        <h1>{{task}}</h1>
+
+        <button class="deletar" (click)="deletTask(task)">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v5M14 11v5" /></svg>
+          <span class="sr-only">Deletar</span>
+        </button>
+      </li>
+    }
+  </ul>
+</main>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- <main>
+  <div class="container">
+
+    <div class="calendar-and-notices">
+
+    </div>
+
+    <div class="tasks">
+      <div class="titles-head">
+        <h1 class="current-day">Quinta feira, dia x</h1>
+        <span class="pending-tasks">3 pendentes de 5</span>
+      </div>
+
+      <div class="input-field">
+        <input type="text" class="input">
+        <button class="submit-task">Adicionar</button>
+      </div>
+
+      <div class="tasks-list">
+        <ul>
+          <li></li>
+        </ul>
+      </div>
+
+    </div>
+
+
+  </div>
+</main> -->
