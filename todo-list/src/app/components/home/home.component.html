@@ -6,32 +6,29 @@
       [(ngModel)]="nomeDaTarefa"
       >
 
-    <button class="adicionar" (click)="adicionar()">
+    <button class="adicionar" (click)="adicionarTarefa()">
       <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
       Adicionar
     </button>
   </div>
 
   <ul class="lista">
-    @for(task of tasksList; track $index){
-      <li class="tarefa">
-        <button
-        (click)="marcarComoConcluida(task)"
-         class="check-in"
-         [ngStyle]="{
-          'background-color' : tarefaConcluida ? 'blue' : 'white'
-         }"
-          >
-          <svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" /></svg>
-        </button>
+    @if(listaDeTarefas.length > 0){
+      @for(tarefaAtual of listaDeTarefas; track tarefaAtual.id){
+        <li class="tarefa">
+          <button type="button" class="check-in" (click)="marcarTarefaComoConcluida(tarefaAtual.id)">
+            <svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" /></svg>
+            <span class="sr-only">Marcar como concluída</span>
+          </button>
 
-        <h1>{{task}}</h1>
+          <p>{{tarefaAtual.nome}}</p>
 
-        <button class="deletar" (click)="deletTask(task)">
-          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v5M14 11v5" /></svg>
-          <span class="sr-only">Deletar</span>
-        </button>
-      </li>
+          <button type="button" class="deletar">
+            <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v5M14 11v5" /></svg>
+            <span class="sr-only">Remover</span>
+          </button>
+        </li>
+      }
     }
   </ul>
 </main>
