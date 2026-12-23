@@ -2,33 +2,34 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgStyle } from '@angular/common';
 
+interface ITarefa {
+  id: number;
+  nome: string;
+  concluida: boolean;
+}
 @Component({
   selector: 'app-home',
   imports: [FormsModule, NgStyle],
   templateUrl: './home.component.html',
-  styleUrl: './home.component.css'
+  styleUrl: './home.component.css',
 })
 export class HomeComponent {
-  nomeDaTarefa = "" //binding para capturar oq o value do input
-  tasksList: string[] = []; //array para guardar a lista de tarefas
-  tarefaConcluida: boolean = false;
+  nomeDaTarefa = ''; //binding para capturar  o value do input
+  listaDeTarefas: ITarefa[] = [];
+  idDaTarefa = 0;
 
-  adicionar(){
-    if(this.nomeDaTarefa.length > 0){
-     this.tasksList.push(//adicionando a tarefa no array
-      this.nomeDaTarefa
-     )
-    }
-    this.nomeDaTarefa = "" //zerando o input
+  adicionarTarefa(){
+    this.listaDeTarefas.push(
+      {id: this.idDaTarefa += 1, nome: this.nomeDaTarefa, concluida: false}
+    )
+    this.nomeDaTarefa = "";
   }
 
-  marcarComoConcluida(task: string){
-    this.tarefaConcluida = !this.tarefaConcluida;
+  marcarTarefaComoConcluida(tarefaConcluida: number){
+    console.log("OK");
+    console.log(tarefaConcluida);
+
   }
 
 
-  deletTask(taskToDelet: string){
-   const updatedList = this.tasksList.filter(tarefaAtual => tarefaAtual !== taskToDelet)
-   this.tasksList = updatedList;
-  }
 }
