@@ -13,23 +13,32 @@ interface ITarefa {
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',
 })
+
 export class HomeComponent {
   nomeDaTarefa = ''; //binding para capturar  o value do input
   listaDeTarefas: ITarefa[] = [];
   idDaTarefa = 0;
 
+
   adicionarTarefa(){
-    this.listaDeTarefas.push(
-      {id: this.idDaTarefa += 1, nome: this.nomeDaTarefa, concluida: false}
-    )
-    this.nomeDaTarefa = "";
+    if(this.nomeDaTarefa === ""){
+      alert("Digite alguma tarefa")
+    }else{
+
+      this.listaDeTarefas.push(
+        {id: this.idDaTarefa += 1, nome: this.nomeDaTarefa, concluida: false}
+      )
+      this.nomeDaTarefa = "";
+    }
   }
 
-  marcarTarefaComoConcluida(tarefaConcluida: number){
-    console.log("OK");
-    console.log(tarefaConcluida);
-
+  marcarTarefaComoConcluida(tarefaConcluida: ITarefa){//tarefaConcluida é o obj
+    tarefaConcluida.concluida = !tarefaConcluida.concluida;
   }
 
+  excluirTarefa(tarefaConcluida: ITarefa){
+    let indiceDaTarefa = this.listaDeTarefas.indexOf(tarefaConcluida)
+    this.listaDeTarefas.splice(indiceDaTarefa, 1)
+  }
 
 }
