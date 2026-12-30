@@ -55,10 +55,18 @@ conferir('4b. nota 6.9', situacaoDoAluno(6.9), 'recuperação');
 conferir('4c. nota 5', situacaoDoAluno(5), 'recuperação');
 conferir('4d. nota 2', situacaoDoAluno(2), 'reprovado');
 
+
+
+
 // 5. Arrumar o nome
 // Tire os espaços das pontas e deixe só a primeira letra maiúscula.
 function arrumarNome(nome: string) {
   // seu código aqui
+  let nomeRefatorado = nome.trim();
+  let nomeMinusculo = nomeRefatorado.toLocaleLowerCase();
+  let stringFinal = nomeMinusculo[0].toLocaleUpperCase();
+  let strCortada = nomeMinusculo.slice(1)
+  return stringFinal + strCortada;
 }
 
 conferir('5a. tudo misturado', arrumarNome('  mARIA '), 'Maria');
